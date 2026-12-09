@@ -10,6 +10,34 @@ MIT licensed.
 npm install -g @nasdigitaluk/threads-mcp
 ```
 
+## Use it with Claude
+
+Needs Node.js 20 or newer. The server talks over stdio, so any MCP client can run it. Credentials are explained under Configuration / Authentication below; the values here are placeholders.
+
+**Claude Code:**
+
+```bash
+claude mcp add threads-mcp -e THREADS_ACCESS_TOKEN=your-threads-token -- npx -y @nasdigitaluk/threads-mcp
+```
+
+**Claude Desktop** (`claude_desktop_config.json`), or any client that takes the same shape:
+
+```json
+{
+  "mcpServers": {
+    "threads-mcp": {
+      "command": "npx",
+      "args": ["-y", "@nasdigitaluk/threads-mcp"],
+      "env": {
+        "THREADS_ACCESS_TOKEN": "your-threads-token"
+      }
+    }
+  }
+}
+```
+
+Restart the client, then ask it to list the tools from `threads-mcp`. Set `MCP_READ_ONLY=1` while you are trying it out, so nothing can be changed.
+
 ## Configuration
 
 ```json
@@ -74,6 +102,26 @@ MCP_READ_ONLY=1       refuse anything that changes state
 MCP_NO_DESTRUCTIVE=1  allow posting, refuse deletes
 ```
 
+## Build from source
+
+```bash
+git clone https://github.com/N-Graves/threads-mcp-server.git
+cd threads-mcp-server
+npm ci
+npm run build
+npm test
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run generate` | Regenerate the operation catalogue from the vendored API spec |
+| `npm run start` | Run the built server on stdio |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run prepublishOnly` | Runs automatically before `npm publish` |
+
 ## Testing
 
 ```bash
@@ -86,6 +134,10 @@ The smoke test runs with no credentials and no private task board reachable, and
 ## Built on
 
 [`@nasdigitaluk/mcp-server-core`](https://github.com/N-Graves/mcp-server-core).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
