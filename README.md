@@ -1,5 +1,7 @@
 # threads-mcp-server
 
+[![CI](https://github.com/N-Graves/threads-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/threads-mcp-server/actions/workflows/ci.yml)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the **Meta Threads API**.
 
 MIT licensed.
